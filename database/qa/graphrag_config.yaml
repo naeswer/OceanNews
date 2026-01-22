@@ -1,0 +1,45 @@
+store:
+  type: neo4j
+  config:
+    uri: ${NEO4J_URI}
+    username: ${NEO4J_USER}
+    password: ${NEO4J_PASSWORD}
+    database: neo4j
+    timeout: 60
+    max_connection_pool_size: 20
+    driver_config:
+      encrypted: false
+      trust: "TRUST_ALL_CERTIFICATES"  
+
+nodes:
+  - label: Event
+    properties: [id, title, summary, content, source, source_link, publish_time, event_time, main_body]
+    retrieval_properties: [title, summary, content]
+  - label: SeaArea
+    properties: [name]
+  - label: EventType
+    properties: [name]
+  - label: Indicator
+    properties: [name, value, unit]
+  - label: Location
+    properties: [longitude, latitude]
+
+relationships:
+  - type: OCCUR_IN
+    source_label: Event
+    target_label: SeaArea
+  - type: BELONG_TO
+    source_label: Event
+    target_label: EventType
+  - type: HAS_INDICATOR
+    source_label: Event
+    target_label: Indicator
+  - type: LOCATED_AT
+    source_label: Event
+    target_label: Location
+
+query:
+  node_limit: None
+  relationship_limit: None
+  similarity_threshold: 0.05
+  retrieval_mode: "keyword"

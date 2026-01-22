@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>中国海洋湖沼学会</title>
+<meta content="中国海洋湖沼学会" name="keywords"/>
+<meta content="中国海洋湖沼学会" name="description"/>
+<meta content="ThinkCMF" name="author"/>
+<meta charset="utf-8"/>
+<meta content="IE=edge" http-equiv="X-UA-Compatible"/>
+<meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport"/>
+<!-- Set render engine for 360 browser -->
+<meta content="webkit" name="renderer"/>
+<!-- No Baidu Siteapp-->
+<meta content="no-siteapp" http-equiv="Cache-Control">
+<link href="/themes/default/public/assets/css/style.css" rel="stylesheet"/>
+<link href="/themes/default/public/assets/css/common.css" rel="stylesheet"/>
+<script type="text/javascript">
+    //全局变量
+    var GV = {
+        ROOT: "/",
+        WEB_ROOT: "/",
+        JS_ROOT: "static/js/"
+    };
+</script>
+<script src="/themes/default/public/assets/js/jquery-1.7.1.min.js" type="text/javascript"></script>
+<script src="/themes/default/public/assets/js/jquery.event.drag-1.5.min.js" type="text/javascript"></script>
+<script src="/themes/default/public/assets/js/jquery.touchslider.js" type="text/javascript"></script>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".main_visual").hover(function () {
+            $("#btn_prev,#btn_next").fadeIn()
+        }, function () {
+            $("#btn_prev,#btn_next").fadeOut()
+        })
+        $dragBln = false;
+        $(".main_image").touchSlider({
+            flexible: true,
+            speed: 200,
+            btn_prev: $("#btn_prev"),
+            btn_next: $("#btn_next"),
+            paging: $(".flicking_con a"),
+            counter: function (e) {
+                $(".flicking_con a").removeClass("on").eq(e.current - 1).addClass("on");
+            }
+        });
+        $(".main_image").bind("mousedown", function () {
+            $dragBln = false;
+        })
+        $(".main_image").bind("dragstart", function () {
+            $dragBln = true;
+        })
+        $(".main_image a").click(function () {
+            if ($dragBln) {
+                return false;
+            }
+        })
+        timer = setInterval(function () { $("#btn_next").click(); }, 5000);
+        $(".main_visual").hover(function () {
+            clearInterval(timer);
+        }, function () {
+            timer = setInterval(function () { $("#btn_next").click(); }, 5000);
+        })
+        $(".main_image").bind("touchstart", function () {
+            clearInterval(timer);
+        }).bind("touchend", function () {
+            timer = setInterval(function () { $("#btn_next").click(); }, 5000);
+        })
+    });
+</script>
+</meta></head>
+<body>
+<div class="head kd">
+<div class="top">
+<div class="top_lf fl">
+<img src="https://csol.qdio.ac.cn/upload/default/20240919/52001e7c1bf0cd46748e1606e45ba247.png"/>
+</div>
+<div class="top_rt fr">
+<div class="top_tq fr">
+<span id="timeSpan" style="padding-left: 5px;"></span>
+<br/>
+                  青岛
+        </div>
+<script type="text/javascript">
+            function showLocale(objD) {
+                var str, colorhead, colorfoot;
+                var yy = objD.getYear();
+                if (yy < 1900) yy = yy + 1900;
+                var MM = objD.getMonth() + 1;
+                if (MM < 10) MM = '0' + MM;
+                var dd = objD.getDate();
+                if (dd < 10) dd = '0' + dd;
+                var hh = objD.getHours();
+                if (hh < 10) hh = '0' + hh;
+                var mm = objD.getMinutes();
+                if (mm < 10) mm = '0' + mm;
+                var ss = objD.getSeconds();
+                if (ss < 10) ss = '0' + ss;
+                str = yy + "-" + MM + "-" + dd + " " + hh + ":" + mm + ":" + ss + "  ";
+                return (str);
+            };
+            function tick() {
+                var today;
+                today = new Date();
+                document.getElementById("timeSpan").innerHTML = showLocale(today);
+                window.setTimeout("tick()", 1000);
+            };
+            tick();
+        </script>
+<div class="cl"></div>
+<div class="top_sc">
+<script>
+                function searchClick() {
+                    var s = document.getElementById("txtSearch").value;
+                    if (s != "" && s != "站内搜索...") {
+                        window.location = "/portal/search?keyword=" + s;
+                    }
+                }
+            </script>
+<input class="txt fl" id="txtSearch" onblur="if(this.value=='') {this.value='站内搜索...';this.style.color='#0173bc';}" onfocus="if(this.value=='站内搜索...') {this.value='';}this.style.color='#0173bc';" type="text" value="站内搜索..."/>
+<input class="but fr" onclick="searchClick()" type="button"/>
+</div>
+</div>
+<div class="cl"></div>
+</div>
+<div class="nav">
+<!--后台导航 id 为1-->
+<ul class="" id="main-menu">
+<li class="">
+<a class="" href="/" target="">首页</a>
+</li>
+<li class="">
+<a class="" href="/portal/list/index.html?id=2" target="">学会概况</a>
+</li>
+<li class="">
+<a class="" href="/portal/list/index.html?id=9" target="">组织建设</a>
+</li>
+<li class="">
+<a class="" href="/portal/list/index.html?id=12" target="">学会动态</a>
+</li>
+<li class="">
+<a class="" href="/portal/list/index.html?id=17" target="">学术交流</a>
+</li>
+<li class="">
+<a class="" href="/portal/list/index.html?id=20" target="">科学普及</a>
+</li>
+<li class="">
+<a class="" href="/portal/list/index.html?id=24" target="">学术期刊</a>
+</li>
+<li class="">
+<a class="" href="/DangJiangz.html" target="">党建工作</a>
+</li>
+<li class="">
+<a class="" href="/portal/list/index.html?id=30" target="">会员中心</a>
+</li>
+</ul>
+</div>
+<div class="main_visual">
+<div class="bn_rt">
+<ul>
+<li>
+<a href="/portal/article/index.html?id=3570&amp;cid=12">
+<span>
+<h1>全国科普月| 中国海洋湖沼学会联合开...</h1>
+<h2>在全国首个科普活动月之际，为深入开展科普教育，厚植...</h2>
+</span>
+</a>
+</li>
+<li>
+<a href="/portal/article/index.html?id=3568&amp;cid=12">
+<span>
+<h1>第六届全国水域生态牧场建设论坛在舟山...</h1>
+<h2>2025年9月27日至28日，由中国海洋湖沼学会、...</h2>
+</span>
+</a>
+</li>
+<li>
+<a href="/portal/article/index.html?id=3555&amp;cid=12">
+<span>
+<h1>中国海洋湖沼学会联合开展“海洋科普知...</h1>
+<h2>为进一步拓宽儿童和青少年的海洋知识视野，激发他们热...</h2>
+</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="flicking_con">
+<div class="flicking_inner">
+<a>
+<img height="101" src="https://csol.qdio.ac.cn/upload/default/20251009/f16ec28492ba6f46ed058223bdae76e5.png" width="110"/>
+</a>
+<a>
+<img height="101" src="https://csol.qdio.ac.cn/upload/default/20250929/709f0575b665419c7e886a60b9ff41d3.png" width="110"/>
+</a>
+<a>
+<img height="101" src="https://csol.qdio.ac.cn/upload/default/20250425/5b9ad2f16b5ab84a8c6b745e0d8c5d2c.jpg" width="110"/>
+</a>
+</div>
+</div>
+<div class="main_image">
+<ul>
+<li><img height="306" src="https://csol.qdio.ac.cn/upload/default/20251009/f16ec28492ba6f46ed058223bdae76e5.png" width="642"/></li>
+<li><img height="306" src="https://csol.qdio.ac.cn/upload/default/20250929/709f0575b665419c7e886a60b9ff41d3.png" width="642"/></li>
+<li><img height="306" src="https://csol.qdio.ac.cn/upload/default/20250425/5b9ad2f16b5ab84a8c6b745e0d8c5d2c.jpg" width="642"/></li>
+</ul>
+<a href="javascript:;" id="btn_prev"></a><a href="javascript:;" id="btn_next"></a>
+</div>
+</div>
+</div>
+<div class="nei_main kd">
+<div class="main_lf fl">
+<div class="lf_bt">科学普及</div>
+<div class="lf_list">
+<ul class="" id="main-submenu">
+<li class="">
+<a href="/portal/list/index.html?id=20" target="">科普动态</a>
+</li>
+<li class="">
+<a href="/portal/list/index.html?id=21" target="">科普知识</a>
+</li>
+<li class="">
+<a href="/portal/list/index.html?id=22" target="">科普网站</a>
+</li>
+</ul>
+</div>
+<div class="lf_newsbt">
+<a href="/portal/list/index.html?id=12">综合新闻</a>
+</div>
+<div class="lf_news_list a_333">
+<ul>
+<li>
+<a href="/portal/article/index.html?id=3577&amp;cid=12">
+<span>2025-12-15</span>中国海洋湖沼学会海洋与气候分会、水文气象...
+                </a>
+</li>
+<li>
+<a href="/portal/article/index.html?id=3574&amp;cid=12">
+<span>2025-11-12</span>中国海洋湖沼学会海岸带可持续发展分会20...
+                </a>
+</li>
+<li>
+<a href="/portal/article/index.html?id=3575&amp;cid=12">
+<span>2025-11-12</span>中国海洋湖沼学会·中国动物学会贝类学分会...
+                </a>
+</li>
+<li>
+<a href="/portal/article/index.html?id=3572&amp;cid=12">
+<span>2025-11-03</span>中国海洋湖沼学会底栖生物学分会第四届底栖...
+                </a>
+</li>
+<li>
+<a href="/portal/article/index.html?id=3571&amp;cid=12">
+<span>2025-10-29</span>中国海洋湖沼学会水环境分会、中国环境科学...
+                </a>
+</li>
+</ul>
+</div>
+</div>
+<div class="main_rt fr">
+<div class="rt_tp">
+<img src="/themes/default/public/assets/images/nei_rttp.png"/>
+</div>
+<div class="rt_list a_333">
+<ul>
+</ul>
+<div class="cl">
+</div>
+</div>
+<ul class="fanye">
+<li class="page-item"><a class="page-link" href="/portal/list/index.html?id=21&amp;page=4">上一页</a></li> <li class="page-item"><a class="page-link" href="/portal/list/index.html?id=21&amp;page=1">1</a></li><li class="page-item"><a class="page-link" href="/portal/list/index.html?id=21&amp;page=2">2</a></li><li class="page-item"><a class="page-link" href="/portal/list/index.html?id=21&amp;page=3">3</a></li><li class="page-item"><a class="page-link" href="/portal/list/index.html?id=21&amp;page=4">4</a></li><li class="active page-item disabled"><span class="page-link">5</span></li> <li class="page-item disabled"><span class="page-link">下一页</span></li></ul>
+</div>
+<div class="cl"></div>
+</div>
+<div class="foot">
+<div class="kd">
+<div class="ft_nav a_333">
+<div class="ft_navlf fl">浏览次数：6478233</div>
+<div class="ft_navrt fr">
+<a href="/portal/list/index.html?id=2">学会概况</a>
+<a href="/portal/list/index.html?id=9">组织建设</a>
+<a href="/portal/list/index.html?id=12">学会动态</a>
+<a href="/portal/list/index.html?id=17">学术交流</a>
+<a href="/portal/list/index.html?id=20">科学普及</a>
+<a href="/portal/list/index.html?id=24" style="border: none;">学术期刊</a>
+</div>
+<div class="cl"></div>
+</div>
+<div class="ft_logo fl">
+<img src="/themes/default/public/assets/images/ft_logo.jpg"/>
+</div>
+<div class="ft_rt fr">
+        地址：青岛市市南区福山路32号 <br/>
+        邮箱：csol@qdio.ac.cn <br/>
+        电话：0532-82893662 <br/>
+        传真：0532-82893932
+    </div>
+<div class="cl"></div>
+</div>
+<div class="bq">
+    Secure © chinese society for oceanology and limnology - 2015.com    技术支持：
+    <a href="https://www.xinshidian.net" style="color: #fff" target="_blank">青岛新视点</a>
+</div>
+</div>
+<script>
+    $(function () {
+        $("#main-menu a").each(function () {
+            if ($(this)[0].href == String(window.location)) {
+                $(this).addClass('nav_on');
+            }
+        });
+
+        $("#main-submenu a").each(function () {
+            if ($(this)[0].href == String(window.location)) {
+                $(this).addClass('lf_on');
+            }
+        });
+
+    });
+</script>
+</body>
+</html>

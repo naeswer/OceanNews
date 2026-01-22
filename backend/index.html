@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="">
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" href="/favicon.ico">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vite App</title>
+  <!-- 添加全局样式（作用于所有元素） -->
+  <style>
+    /* 重置根元素，消除默认间距和滚动基础 */
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      /* 禁止根元素滚动 */
+    }
+
+    /* 确保最外层容器 #app 充满视口 */
+    #app {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      /* 避免 #app 被内容撑开导致滚动 */
+    }
+  </style>
+</head>
+
+<body>
+  <!-- 修正 style 中的单引号问题（HTML 中建议用双引号或不写） -->
+  <div id="app" style="position: relative"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
