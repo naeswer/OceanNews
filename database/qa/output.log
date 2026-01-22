@@ -530,3 +530,4 @@ Failed to establish connection to ResolvedIPv4Address(('127.0.0.1', 7687)) (reas
 220.196.160.75 - - [22/Jan/2026 14:09:19] "[33mGET / HTTP/1.1[0m" 404 -
 180.101.245.246 - - [22/Jan/2026 14:09:19] "[33mGET / HTTP/1.1[0m" 404 -
 180.101.244.12 - - [22/Jan/2026 14:09:21] "[33mGET / HTTP/1.1[0m" 404 -
+180.101.245.248 - - [22/Jan/2026 19:08:24] "[35m[1mGET /api/latest-news HTTP/1.1[0m" 500 -
