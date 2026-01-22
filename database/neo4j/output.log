@@ -7228,3 +7228,5 @@ nohup: ignoring input
 2026-01-22 14:18:09,208 - INFO - 92.255.57.40 - - [22/Jan/2026 14:18:09] "[31m[1m\x03\x00\x00/*à\x00\x00\x00\x00\x00Cookie: mstshash=Administr[0m" 400 -
 2026-01-22 14:23:14,604 - INFO - 204.76.203.51 - - [22/Jan/2026 14:23:14] "[33mGET http://azenv.net/ HTTP/1.1[0m" 404 -
 2026-01-22 14:23:16,744 - INFO - 204.76.203.51 - - [22/Jan/2026 14:23:16] "[33mCONNECT dnspod.qcloud.com:443 HTTP/1.1[0m" 404 -
+2026-01-22 14:57:19,786 - ERROR - 79.124.59.86 - - [22/Jan/2026 14:57:19] code 400, message Bad HTTP/0.9 request type ('\x03\x00\x00/*à\x00\x00\x00\x00\x00Cookie:')
+2026-01-22 14:57:19,814 - INFO - 79.124.59.86 - - [22/Jan/2026 14:57:19] "[31m[1m\x03\x00\x00/*à\x00\x00\x00\x00\x00Cookie: mstshash=Administr[0m" 400 -
